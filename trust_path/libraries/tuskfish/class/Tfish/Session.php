@@ -56,7 +56,15 @@ class Session
     }
 
     /** No cloning permitted */
-    final public function __clone() {}
+    final public function __clone(): void {
+        throw new \LogicException('Session cannot be cloned.');
+    }
+
+    /** No unserialisation. */
+    final public function __unserialize(array $data): void
+    {
+        throw new \LogicException('Session cannot be unserialised.');
+    }
 
     /**
      * Unset session variables and destroy the session.

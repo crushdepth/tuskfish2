@@ -15,6 +15,7 @@ namespace Tfish;
  * @package     core
  */
 
-$version = 'Tuskfish V2.3.6';
-$released = '6 November 2026';
+$version = 'Tuskfish V2.3.7';
+$released = '29 November 2026';
 $minPhpVersion = '8.4';
+$maxPhpVersionTested = '8.6.0';

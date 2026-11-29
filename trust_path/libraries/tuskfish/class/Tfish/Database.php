@@ -57,7 +57,10 @@ class Database
     }
 
     /** No cloning permitted. */
-    final public function __clone(): void {}
+    final public function __clone(): void
+    {
+        throw new \LogicException('Database cannot be cloned.');
+    }
 
     /** Always close the connection on termination. **/
     public function __destruct()
@@ -66,7 +69,16 @@ class Database
     }
 
     /** No serialisation. */
-    final public function __wakeup(): void {}
+    final public function __serialize(): array
+    {
+        throw new \LogicException('Database cannot be serialised.');
+    }
+
+    /** No unserialisation. */
+    final public function __unserialize(array $data): void
+    {
+        throw new \LogicException('Database cannot be unserialised.');
+    }
 
     /**
      * Enclose table and column identifiers in backticks to escape them.

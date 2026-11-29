@@ -322,23 +322,22 @@ trait ResizeImage
         switch ($properties['mime']) {
             case "image/jpeg":
                 $original = \imagecreatefromjpeg($originalPath);
-                if (!$original) { \imagedestroy($thumbnail); return false; }
+                if (!$original) { return false; }
                 \imagecopyresampled($thumbnail, $original, 0, 0, 0, 0, $width,
                         $height, $properties[0], $properties[1]);
 
                 // Optional third quality argument 0-99, higher is better quality.
                 $result = \imagejpeg($thumbnail, $cachedPath, 80);
-                \imagedestroy($original);
                 break;
 
             case "image/png":
             case "image/gif":
                 if ($properties['mime'] === "image/gif") {
                     $original = \imagecreatefromgif($originalPath);
-                    if (!$original) { \imagedestroy($thumbnail); return false; }
+                    if (!$original) { return false; }
                 } else {
                     $original = \imagecreatefrompng($originalPath);
-                    if (!$original) { \imagedestroy($thumbnail); return false; }
+                    if (!$original) { return false; }
                 }
                 /**
                  * Handle transparency
@@ -420,7 +419,6 @@ trait ResizeImage
                     // Do not use compression = 0, it creates massive file size.
                     $result = \imagepng($thumbnail, $cachedPath, 6);
                 }
-                \imagedestroy($original);
                 break;
 
             // Anything else, no can do.
@@ -430,8 +428,6 @@ trait ResizeImage
         if (!$result) {
             return false;
         }
-
-        \imagedestroy($thumbnail); // Free memory.
 
         return true;
     }
