@@ -85,7 +85,8 @@ class ValidateStringTest extends TestCase
     public function testIsUtf8WithInvalidUtf8String(): void
     {
         // An invalid UTF-8 encoded string should return false
-        $this->assertFalse($this->isUtf8(utf8_encode('Hello, world!')));
+        // ("\xC3" starts a two-byte sequence, but "\x28" is not a valid continuation byte).
+        $this->assertFalse($this->isUtf8("Hello, \xC3\x28 world"));
     }
 
     public function testTrimStringWithTrailingWhitespace(): void
