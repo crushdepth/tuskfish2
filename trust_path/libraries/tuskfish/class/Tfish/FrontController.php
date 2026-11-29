@@ -131,7 +131,7 @@ class FrontController
         }
 
         $database->close();
-        return \ob_end_flush();
+        \ob_end_flush();
     }
 
     /**
