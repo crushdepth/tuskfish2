@@ -199,7 +199,6 @@ trait ResizeImage
                 $original = \imagecreatefromjpeg($originalPath);
 
                 if (!$original) {
-                    \imagedestroy($thumbnail);
                     return false;
                 }
 
@@ -209,8 +208,6 @@ trait ResizeImage
                 // Optional third quality argument 0-99, higher is better quality.
                 $result = \imagejpeg($thumbnail, $cachedPath, 80);
 
-                // Free original.
-                \imagedestroy($original);
                 break;
 
             case "image/png":
@@ -222,7 +219,6 @@ trait ResizeImage
                 }
 
                 if (!$original) {
-                    \imagedestroy($thumbnail);
                     return false;
                 }
 
@@ -307,23 +303,15 @@ trait ResizeImage
                     $result = \imagepng($thumbnail, $cachedPath, 6);
                 }
 
-                // Free original
-                \imagedestroy($original);
                 break;
 
             // Anything else, no can do.
             default:
-                // Free $thumbnail before returning.
-                \imagedestroy($thumbnail);
                 return false;
         }
         if (!$result) {
-            // Destroy thumbnail on failure.
-            \imagedestroy($thumbnail);
             return false;
         }
-
-        \imagedestroy($thumbnail); // Free memory.
 
         return true;
     }
